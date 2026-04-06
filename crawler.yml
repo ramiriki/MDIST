@@ -1,0 +1,68 @@
+domains:
+  - url: https://scikit-learn.org
+    seed_urls:
+      - https://scikit-learn.org/stable/
+      - https://scikit-learn.org/stable/user_guide.html
+      - https://scikit-learn.org/stable/modules/classes.html
+    sitemap_urls:
+      - https://scikit-learn.org/stable/sitemap.xml
+    crawl_rules:
+      - policy: deny
+        type: contains
+        pattern: /auto_examples/
+      - policy: allow
+        type: begins
+        pattern: /stable/
+      - policy: deny
+        type: regex
+        pattern: .*
+
+  - url: https://numpy.org
+    seed_urls:
+      - https://numpy.org/doc/stable/
+      - https://numpy.org/doc/stable/user/
+      - https://numpy.org/doc/stable/reference/
+    sitemap_urls:
+      - https://numpy.org/doc/stable/sitemap.xml
+    crawl_rules:
+      - policy: allow
+        type: begins
+        pattern: /doc/stable/
+      - policy: deny
+        type: regex
+        pattern: .*
+
+  - url: https://pandas.pydata.org
+    seed_urls:
+      - https://pandas.pydata.org/docs/
+      - https://pandas.pydata.org/docs/user_guide/
+      - https://pandas.pydata.org/docs/reference/
+    sitemap_urls:
+      - https://pandas.pydata.org/docs/sitemap.xml
+    crawl_rules:
+      - policy: allow
+        type: begins
+        pattern: /docs/
+      - policy: deny
+        type: regex
+        pattern: .*
+
+output_sink: elasticsearch
+output_index: ml-docs-crawl
+
+max_crawl_depth: 6
+max_unique_url_count: 1500
+
+full_html_extraction_enabled: false
+binary_content_extraction_enabled: false
+
+exclude_tags:
+  - header
+  - footer
+  - nav
+  - aside
+
+log_level: info
+
+elasticsearch:
+  host: http://host.docker.internal:9200
